@@ -1,4 +1,6 @@
-![PHP](https://img.shields.io/badge/PHP-%20^8.2-777BB4)
+[English](README.md) | [Português](README.pt.md)
+
+![PHP](https://img.shields.io/badge/PHP-%20^8.3-777BB4)
 ![PHPStan-Level](https://img.shields.io/badge/PHPStan-Level%209-224488)
 ![Pest-php](https://img.shields.io/badge/Tests-Passed%20with%20Skips-d4a017)
 ![License](https://img.shields.io/badge/License-MIT-777)
@@ -120,7 +122,7 @@ Install via Composer:
 composer require stougeiro/pdo-database
 ```
 
-Requires PHP `^8.2` and the PDO driver for the engine you use
+Requires PHP `^8.3` and the PDO driver for the engine you use
 (`pdo_sqlite`, `pdo_mysql` and/or `pdo_pgsql`). MariaDB uses `pdo_mysql`.
 
 ## 🚀 Usage
@@ -355,10 +357,11 @@ is folded to the right `Param` by `Param::from()` when you pass it raw.
 ## 🧪 Testing
 
 ```bash
-composer pest     # run the suite
-composer stan     # PHPStan level 9
-composer cover    # coverage report (100% of lines)
-composer bench    # informative micro-benchmarks
+composer test             # run the suite
+composer stan             # PHPStan level 9
+composer test:coverage    # coverage report (100% of lines)
+composer test:perf        # regression performance tests
+composer bench            # exploratory benchmark
 ```
 
 The suite is hermetic: it runs against SQLite `:memory:` by default. Tests that
@@ -370,12 +373,12 @@ reuses the MySQL variables, see its integration test):
 PDO_MYSQL_TEST_HOST=127.0.0.1 PDO_MYSQL_TEST_PORT=3306 \
 PDO_MYSQL_TEST_DATABASE=test PDO_MYSQL_TEST_USERNAME=root \
 PDO_MYSQL_TEST_PASSWORD=secret \
-composer pest
+composer test
 
 PDO_PGSQL_TEST_HOST=127.0.0.1 PDO_PGSQL_TEST_PORT=5432 \
 PDO_PGSQL_TEST_DATABASE=test PDO_PGSQL_TEST_USERNAME=postgres \
 PDO_PGSQL_TEST_PASSWORD=secret \
-composer pest
+composer test
 ```
 
 That is why the test badge reads *Passed with Skips*: the integration tests are
