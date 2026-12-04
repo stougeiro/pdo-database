@@ -113,7 +113,7 @@ final class PdoDriver implements DriverInterface
             table: $statement->table(),
             query: $statement->query(),
             data: $statement->data(),
-            key: $statement->key(),
+            key: $statement->key() ?? 'id',
         );
     }
 
@@ -128,7 +128,7 @@ final class PdoDriver implements DriverInterface
     private function lookup(StatementInterface $statement, string $id): array
     {
         $query = QueryTreeBuilder::query(
-            filter: [$statement->key() => Param::from($id)],
+            filter: [($statement->key() ?? 'id') => Param::from($id)],
             pagination: ['limit' => 1],
         );
 
