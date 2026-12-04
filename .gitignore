@@ -1,44 +1,35 @@
-# VSCode
-/.devcontainer/
-
 # Composer
 /vendor/
 composer.lock
 
-# OpenCode
-.opencode/
-opencode.json
+# PHPUnit / Pest
+.phpunit.result.cache
+.phpunit.cache/
+.pest/
 
-# Composer cache (opcional, mas útil)
-.cache/
-composer-cache/
+# PHPStan
+/.phpstan/
+
+# Coverage
+/coverage/
+/build/
+
+# Environment
+.env
+env.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
 
 # Logs
 *.log
 
-# IDEs
-.idea/
-.vscode/
-.archive/
-*.iml
-
-# Sistema operacional
-.DS_Store
-Thumbs.db
-
-# PHPUnit / Pest
-.phpunit.result.cache
-.phpunit.cache/
-
-# PHPStan / Psalm
-.phpstan/
-psalm-cache/
-
-# Pest
-.pest/
-
-# Coverage
-coverage/
-/build/
+# OpenCode
+.opencode/
+.agents/
+opencode.json
 
 !.gitkeep

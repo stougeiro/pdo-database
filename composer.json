@@ -43,9 +43,9 @@
         }
     },
     "require": {
-        "php": ">=8.2",
+        "php": "^8.3",
         "ext-pdo": "*",
-        "stougeiro/pdo-contract": "^1.0.0"
+        "stougeiro/pdo-contract": "^0.1"
     },
     "suggest": {
         "ext-pdo_sqlite": "For the sqlite driver",
@@ -54,18 +54,21 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "Bench\\": "bench/",
             "Tests\\": "tests/"
         }
     },
     "require-dev": {
         "phpstan/phpstan": "^2.2",
-        "pestphp/pest": "^3.8"
+        "pestphp/pest": "^3.8",
+        "stougeiro/bench": "^0.2"
     },
     "scripts": {
-        "stan": "vendor/bin/phpstan",
-        "pest": "vendor/bin/pest",
-        "cover": "vendor/bin/pest --coverage",
-        "bench": "BENCH=1 vendor/bin/pest tests/Performance"
+        "stan": "@php vendor/bin/phpstan analyse -c phpstan.neon",
+        "test": "@php vendor/bin/pest --testsuite='Test Suite'",
+        "test:coverage": "@php -d pcov.enabled=1 vendor/bin/pest --testsuite='Test Suite' --coverage --min=80",
+        "test:perf": "@php -d pcov.enabled=0 -d xdebug.mode=off vendor/bin/pest --testsuite=Performance",
+        "bench": "@php -d pcov.enabled=0 -d xdebug.mode=off vendor/bin/bench --scenarios=bench/scenarios.php --package=stougeiro/pdo-database"
     },
     "config": {
         "allow-plugins": {

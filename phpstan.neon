@@ -1,7 +1,5 @@
 parameters:
     level: 9
+    phpVersion: 80300
     paths:
         - src
-    bootstrapFiles:
-        - vendor/autoload.php
-    tmpDir: %currentWorkingDirectory%/.phpstan
